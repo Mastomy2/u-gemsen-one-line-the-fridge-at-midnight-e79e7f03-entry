@@ -15,8 +15,15 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Return the line unchanged once it fits the one-sentence gate."""
+    assert 1 <= len(line) <= 280, len(line)
+    assert line.strip(), "entry must not be only whitespace"
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 280, len(LINE)
+    line = validate(LINE)
     try:
         os.makedirs("/output", exist_ok=True)
         out_dir = "/output"
@@ -24,7 +31,7 @@ def main() -> None:
         out_dir = os.path.join(os.getcwd(), "output")
         os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+        fh.write(line)
 
 
 if __name__ == "__main__":
